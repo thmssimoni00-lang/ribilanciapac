@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RibilanciaPAC — Simulatore gratuito: ribilancia il portafoglio con i nuovi versamenti</title>
+  <meta name="description" content="Simulatore educativo e gratuito: ripartisci i nuovi versamenti del PAC per avvicinarti ai pesi obiettivo senza vendere. Nessuna plusvalenza realizzata ora: l'imposta è rinviata, non annullata. Dati solo nel tuo browser, nessun tracker." />
+  <style>
+    :root {
+      --navy-950: #090f1d;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --white: #ffffff;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--slate-50);
+      color: var(--navy-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-700));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .portfolio-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+    }
+    .portfolio-switcher select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-900);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--teal-700);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+    .btn-primary:hover { background: #115e59; transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+    .btn-dark:hover { background: var(--navy-800); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-800);
+      border-color: var(--slate-300);
+    }
+    .btn-outline:hover { background: var(--slate-100); border-color: var(--slate-400); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--slate-500);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+    .btn-danger-ghost:hover { background: var(--rose-50); color: var(--rose-600); }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .hero-copy {
+      background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99f6e4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(24px, 3vw, 33px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .hero-copy h1 span { color: #5eead4; }
+    .hero-copy p {
+      color: var(--slate-300);
+      font-size: 14.5px;
+      max-width: 58ch;
+      margin-bottom: 18px;
+    }
+    .trust-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--slate-200);
+    }
+    .trust-pills span {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.highlight {
+      background: linear-gradient(135deg, var(--emerald-50), var(--teal-50));
+      border-color: #99f6e4;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+    .kpi-card.highlight .kpi-value { color: var(--emerald-700); }
+    .kpi-sub { font-size: 12px; color: var(--slate-600); margin-top: 2px; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-free { background: var(--slate-100); color: var(--slate-600); }
+    .badge-info { background: var(--teal-100); color: var(--teal-700); }
+    .badge-warn { background: var(--amber-100); color: var(--amber-700); }
+    .badge-danger { background: var(--rose-100); color: var(--rose-700); }
+    .badge-ok { background: var(--emerald-100); color: var(--emerald-700); }
+
+    /* Input bar for PAC & Extra liquidity */
+    .pac-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 14px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy-900);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      background: var(--slate-100);
+      color: var(--navy-800);
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--slate-200);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    td input[type="text"], td input[type="number"], td select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-900);
+      background: #f8fbff;
+    }
+    td input[type="number"] { text-align: right; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+    .pos { color: var(--emerald-700); font-weight: 700; }
+    .neg { color: var(--rose-600); font-weight: 700; }
+    .muted { color: var(--slate-500); font-size: 12px; }
+
+    /* Target weight bar */
+    .weight-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-200);
+      font-size: 13px;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 170px;
+      background: transparent;
+      border: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-600);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--slate-100); color: var(--navy-900); }
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Scenario Comparison Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .scenario-box {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--slate-50);
+    }
+    .scenario-box.winner {
+      background: var(--emerald-50);
+      border-color: #6ee7b7;
+    }
+    .scenario-box.danger {
+      background: var(--rose-50);
+      border-color: #fecdd3;
+    }
+    .scenario-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .scenario-big {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-danger { background: var(--rose-50); border-color: #fecdd3; color: var(--rose-700); }
+    .alert-warn { background: var(--amber-50); border-color: #fde68a; color: var(--amber-700); }
+    .alert-ok { background: var(--emerald-50); border-color: #a7f3d0; color: var(--emerald-700); }
+    .alert-info { background: var(--teal-50); border-color: var(--teal-100); color: var(--teal-700); }
+
+    /* Controls Grid inside Tabs */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    /* Canvas chart container */
+    .chart-box {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 14px;
+    }
+    canvas { width: 100%; max-height: 320px; display: block; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+    .faq-item h4 { font-size: 13.5px; font-weight: 800; color: var(--navy-900); margin-bottom: 5px; }
+    .faq-item p { font-size: 12.5px; color: var(--slate-600); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(9, 15, 29, 0.65);
+      
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: var(--slate-100);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--navy-800);
+    }
+    .modal-close:hover { background: var(--slate-200); }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--slate-200);
+      margin: 16px 0;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .scenario-grid, .faq-grid, .pac-bar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      header { position: static; }
+    }
+
+      
+    /* ---- Nota educativa / privacy ---- */
+    .notice-bar { background: #fffbeb; border-bottom: 1px solid #fde68a; color: #92400e; font-size: 12.5px; padding: 8px 16px; text-align: center; line-height: 1.45; }
+    .info-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--slate-600); }
+    .info-card h3 { font-size: 15px; font-weight: 900; color: var(--navy-900); }
+    .info-card ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .info-card .box { background: var(--slate-100); border-radius: 9px; padding: 10px 12px; font-size: 12.5px; }
+    .chart-note { font-size: 12px; color: var(--slate-600); margin-top: 8px; line-height: 1.5; }
+
+    /* ---- Mobile: tabelle come card, niente scroll orizzontale ---- */
+    @media (max-width: 640px) {
+      header { position: static; }
+      .header-inner { flex-wrap: wrap; gap: 10px; }
+      .table-wrap { overflow-x: visible; }
+      .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+      .table-wrap thead { display: none; }
+      .table-wrap tr { border: 1px solid var(--slate-200); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; background: #fff; }
+      .table-wrap td { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px dashed var(--slate-200); padding: 7px 0; text-align: right; min-height: 40px; }
+      .table-wrap td:last-child { border-bottom: none; }
+      .table-wrap td::before { content: attr(data-label); font-weight: 700; color: var(--slate-600); font-size: 12px; text-align: left; flex: 0 0 44%; }
+      .table-wrap td[colspan] { display: block; text-align: center; }
+      .table-wrap td[colspan]::before { content: none; }
+      .table-wrap td input[type="text"], .table-wrap td select { flex: 1 1 auto; width: auto; min-width: 0; max-width: 56%; min-height: 38px; font-size: 16px; }
+      .btn-sm { padding: 9px 12px; }
+      .btn-danger-ghost { min-width: 40px; min-height: 40px; }
+      .tabs-nav { flex-direction: column; }
+      .tab-btn { min-height: 42px; }
+      .kpi-grid, #tab4 .kpi-grid { grid-template-columns: 1fr !important; }
+      .kpi-value { overflow-wrap: anywhere; }
+    }
+
+    @media print {
+      header, .hero-grid, .tabs-nav, #faqSection, .no-print, button { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .notice-bar { display: block !important; }
+    }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">RP</div>
+        <div>
+          RibilanciaPAC
+          <span class="brand-sub">Fiscalità IT 2026</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="portfolio-switcher" title="Gestione multi-portafoglio">
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Portafoglio:</span>
+          <select id="portfolioSelect" onchange="switchPortfolio(this.value)"></select>
+          <button class="btn btn-outline btn-sm" type="button" onclick="addNewPortfolio()" title="Nuovo portafoglio">+ Nuovo</button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-bar" role="note" id="educationalNotice">
+    ⚠️ <strong>Strumento educativo e gratuito.</strong> Non è consulenza finanziaria né fiscale e non contiene raccomandazioni personalizzate: è una simulazione matematica basata sui dati che inserisci. Prima di operare verifica con un professionista abilitato (consulente finanziario, commercialista) o con il tuo intermediario.
+  </div>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero-grid no-print">
+      <div class="hero-copy">
+        <div>
+          <div class="hero-tag">🇮🇹 Pensato per investitori italiani (26% • 12,5% • Zainetto Fiscale)</div>
+          <h1>Ribilancia <span>senza vendere</span>: nessuna plusvalenza realizzata ora.</h1>
+          <p>
+            Inserisci i tuoi ETF, azioni, BTP o ETC e la rata del PAC: il simulatore calcola come ripartire il nuovo versamento per avvicinarti ai pesi obiettivo <strong>senza vendere</strong>. Così non realizzi plusvalenze adesso: <strong>l'imposta è rinviata, non annullata</strong>, e sarà dovuta quando venderai.
+          </p>
+        </div>
+        <div class="trust-pills">
+          <span>🔒 Dati solo nel tuo browser</span>
+          <span>🚫 Nessun tracker, cookie o account</span>
+          <span>🎓 Gratuito ed educativo</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Come funziona</h3>
+        <ol>
+          <li>Inserisci strumenti, valore attuale, costo (PMC) e peso obiettivo.</li>
+          <li>Indica la rata del PAC ed eventuale liquidità extra.</li>
+          <li>Il simulatore ripartisce il versamento sugli strumenti sottopesati, senza vendite.</li>
+        </ol>
+        <div class="box"><strong>Fisco:</strong> non vendere evita di <em>realizzare</em> plusvalenze oggi; le imposte sulle plusvalenze latenti restano dovute alla vendita futura. Aliquote e regole sono semplificate: verifica sempre con il tuo intermediario o un commercialista.</div>
+        <div class="box"><strong>Privacy:</strong> i dati restano nel tuo browser (localStorage). Nessun tracker, nessun cookie, nessun invio di dati a server. Puoi cancellarli svuotando i dati del sito.</div>
+      </div>
+    </section>
+
+    <!-- LIVE KPI STRIP -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Controvalore Portafoglio</div>
+        <div class="kpi-value" id="kpiTotalVal">0 €</div>
+        <div class="kpi-sub" id="kpiAssetCount">0 strumenti inseriti</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Plusvalenza Latente Netta</div>
+        <div class="kpi-value" id="kpiUnrealized">0 €</div>
+        <div class="kpi-sub" id="kpiUnrealizedPct">Su PMC totale</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Imposta rinviata (PAC vs vendita)</div>
+        <div class="kpi-value" id="kpiTaxSaved">0 €</div>
+        <div class="kpi-sub">Non realizzata ora: rinviata, non annullata</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Scostamento Max dal Target</div>
+        <div class="kpi-value" id="kpiMaxDrift">0,0%</div>
+        <div class="kpi-sub" id="kpiMonthsToTarget">Stima rientro con solo PAC</div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO INPUT CARD -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">
+          Il tuo Portafoglio Attuale
+          <span class="badge badge-free" id="assetLimitBadge">0 asset</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-outline btn-sm" type="button" onclick="openQuickPasteModal()">📋 Incolla da Excel/CSV</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="normalizeTargets()">⚖️ Normalizza 100%</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="resetDemoPortfolio()">↺ Ripristina Esempio</button>
+          <button class="btn btn-dark btn-sm" type="button" onclick="addAssetRow()">+ Aggiungi Asset</button>
+        </div>
+      </div>
+
+      <div class="pac-bar">
+        <div class="field">
+          <label for="pacMonthlyInput">Rata PAC Mensile (€)</label>
+          <input type="text" inputmode="decimal" id="pacMonthlyInput" value="600" oninput="onGlobalParamChange()" />
+        </div>
+        <div class="field">
+          <label for="pacExtraInput">Liquidità Extra / Tredicesima questo mese (€)</label>
+          <input type="text" inputmode="decimal" id="pacExtraInput" value="0" oninput="onGlobalParamChange()" />
+        </div>
+        <div class="field">
+          <label>Budget Totale Disponibile Ora</label>
+          <div style="padding:8px 12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;font-weight:900;color:#047857;font-size:15px;" id="totalBudgetDisplay">600,00 €</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width:110px;">Ticker / Nome</th>
+              <th style="min-width:165px;">Tipologia Fiscale IT</th>
+              <th class="num" style="min-width:110px;">Valore Attuale (€)</th>
+              <th class="num" style="min-width:110px;">Costo / PMC Tot. (€)</th>
+              <th class="num" style="min-width:95px;">Prezzo 1 Quota (€)</th>
+              <th class="center" style="min-width:70px;">Frazion.</th>
+              <th class="num" style="min-width:85px;">Target (%)</th>
+              <th class="num">Peso Att.</th>
+              <th class="num">Drift</th>
+              <th class="center no-print">Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="weight-status">
+        <div id="weightSumStatus">Somma pesi target: <strong>100,0%</strong></div>
+        <div class="muted">Suggerimento: imposta il <strong>Prezzo 1 Quota</strong> per usare l'Ottimizzatore Quote Intere (Tab 1).</div>
+      </div>
+    </section>
+
+    <!-- TABS NAVIGATION -->
+    <nav class="tabs-nav no-print" role="tablist">
+      <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')">
+        1. Piano PAC &amp; Quote Intere
+      </button>
+      <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">
+        2. Zainetto Fiscale &amp; Ibrido
+      </button>
+      <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">
+        3. Stress Test &amp; Tax-Drag 10Y
+      </button>
+      <button class="tab-btn" data-tab="tab4" onclick="switchTab('tab4')">
+        4. Diario PAC, CSV &amp; Backup
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1: PIANO PAC + QUOTE INTERE ================= -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Confronto: ribilanciare con i versamenti vs ribilanciare vendendo</div>
+        </div>
+
+        <div class="scenario-grid">
+          <div class="scenario-box winner">
+            <h4>Scenario A — Solo Nuovi Acquisti (PAC) <span class="badge badge-ok">Nessuna vendita</span></h4>
+            <div class="scenario-big pos" id="scATax">0,00 €</div>
+            <p class="muted" id="scADesc">Indirizzi il versamento sugli strumenti sottopesati senza vendere: nessuna plusvalenza realizzata ora (l'imposta è rinviata, non annullata).</p>
+          </div>
+          <div class="scenario-box danger">
+            <h4>Scenario B — Ribilanciamento con Vendita <span class="badge badge-danger">Imposta Sostitutiva</span></h4>
+            <div class="scenario-big neg" id="scBTax">0,00 €</div>
+            <p class="muted" id="scBDesc">Vendendo subito gli asset in sovrappeso realizzi ora le plusvalenze e paghi oggi l'imposta (stima con aliquota per tipologia).</p>
+          </div>
+        </div>
+
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;">Ripartizione Teorica del Versamento Corrente (€)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th class="num">Deficit / Eccesso (€)</th>
+                <th class="num">Acquisto Teorico PAC (€)</th>
+                <th class="num">Peso Post-PAC</th>
+                <th class="num">Tasse se Venduto (Scen. B)</th>
+              </tr>
+            </thead>
+            <tbody id="freePacTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 1: ESECUZIONE -->
+      <div class="module-wrap">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Ottimizzatore Esecuzione Reale: Quote Intere + Commissioni Broker</div>
+            <div class="muted">Calcola ordini a quote intere evitando micro-ordini con commissioni sproporzionate</div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="brokerPreset">Profilo commissionale (esempi: verifica le condizioni del tuo intermediario)</label>
+              <select id="brokerPreset" onchange="applyBrokerPreset(this.value)">
+                <option value="var019">Variabile 0,19% (min 1,50 €)</option>
+                <option value="fix500">Fissa 5,00 € per ordine</option>
+                <option value="fix295">Fissa 2,95 € per ordine</option>
+                <option value="fix1900">Fissa 19,00 € per ordine</option>
+                <option value="fix100">Fissa 1,00 € per ordine</option>
+                <option value="custom">Personalizzato</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="commPct">Comm. Variabile (%)</label>
+              <input type="text" inputmode="decimal" id="commPct" value="0,19" oninput="recalculateAll()" />
+            </div>
+            <div class="field">
+              <label for="commMin">Comm. Minima / Fissa (€)</label>
+              <input type="text" inputmode="decimal" id="commMin" value="1,50" oninput="recalculateAll()" />
+            </div>
+            <div class="field">
+              <label for="maxFeeRatio">Soglia Max Incidenza Comm.: <strong id="maxFeeRatioLabel">0,8%</strong></label>
+              <input type="range" id="maxFeeRatio" min="0.2" max="2.5" step="0.1" value="0.8" oninput="recalculateAll()" />
+            </div>
+          </div>
+
+          <div id="execSummaryAlert"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th class="num">Prezzo Quota</th>
+                  <th class="num">Quote da Comprare</th>
+                  <th class="num">Controvalore Ordine</th>
+                  <th class="num">Commissione</th>
+                  <th class="num">Incidenza %</th>
+                  <th>Stato Ordine</th>
+                </tr>
+              </thead>
+              <tbody id="execOrdersTbody"></tbody>
+            </table>
+          </div>
+
+          <hr class="divider" />
+          <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;">Proiezione Convergenza PAC (12 Mesi — a prezzi costanti)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mese</th>
+                  <th class="num">Portafoglio Stimato</th>
+                  <th>Ordini Principali del Mese</th>
+                  <th class="num">Drift Max Residuo</th>
+                  <th class="center">Stato Equilibrio</th>
+                </tr>
+              </thead>
+              <tbody id="proj12Tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: ZAINETTO FISCALE & STRATEGIA IBRIDA ================= -->
+    <section id="tab2" class="tab-panel">
+      <div class="module-wrap">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Motore Zainetto Fiscale Italiano &amp; Strategia Ibrida (Scenario C)</div>
+            <div class="muted">Redditi di Capitale (ETF 0%) vs Redditi Diversi (Azioni/ETC 100%, BTP 48,08%)</div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="zainettoInput">Minusvalenze nello Zainetto (€)</label>
+              <input type="text" inputmode="decimal" id="zainettoInput" value="0" oninput="recalculateAll()" />
+            </div>
+            <div class="field">
+              <label for="zainettoExpiry">Anno Scadenza Principale (31/12)</label>
+              <select id="zainettoExpiry" onchange="recalculateAll()">
+                <option value="2026" selected>2026 (scade il 31/12/2026)</option>
+                <option value="2027">2027 (1 anno residuo)</option>
+                <option value="2028">2028 (2 anni residui)</option>
+                <option value="2029">2029 (3 anni residui)</option>
+                <option value="2030">2030 (4 anni residui)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hybridBand">Banda Tolleranza Ibrida: <strong id="hybridBandLabel">±5%</strong></label>
+              <input type="range" id="hybridBand" min="2" max="15" step="1" value="5" oninput="recalculateAll()" />
+            </div>
+            <div class="field">
+              <label for="btpPriceSim">Prezzo BTP Sotto la Pari (per recupero)</label>
+              <input type="text" inputmode="decimal" id="btpPriceSim" value="95" oninput="recalculateAll()" />
+            </div>
+          </div>
+
+          <div id="fiscalAlertsContainer"></div>
+
+          <div class="scenario-grid">
+            <div class="scenario-box winner">
+              <h4>Strategia Ibrida (Banda ±<span id="hybridBandTxt">5</span>%) con Zainetto</h4>
+              <div class="scenario-big pos" id="hybridTaxNet">0,00 €</div>
+              <p class="muted" id="hybridDesc">Vende solo ciò che supera la banda di tolleranza, applicando le regole reali di compensazione.</p>
+            </div>
+            <div class="scenario-box">
+              <h4>Calcolatore Recupero Minusvalenze (Coeff. 48,08%)</h4>
+              <div class="scenario-big" style="font-size:20px;" id="btpRecoveryVal">0 € nominale BTP</div>
+              <p class="muted" id="btpRecoveryDesc">Per azzerare lo zainetto con BTP a 95,00 (rimborso 100) o con Azioni/ETC (1:1).</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Natura Fiscale IT</th>
+                  <th class="num">Plus/Minus Latente</th>
+                  <th class="num">Vendita Ibrida (€)</th>
+                  <th class="num">Compensato Zainetto</th>
+                  <th class="num">Imposta Effettiva</th>
+                  <th>Diagnosi Fiscale</th>
+                </tr>
+              </thead>
+              <tbody id="fiscalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: STRESS TEST & TAX-DRAG 10 ANNI ================= -->
+    <section id="tab3" class="tab-panel">
+      <div class="module-wrap">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Stress Test di Volatilità &amp; Impatto Composto Tax-Drag</div>
+            <div class="muted">Simula uno shock di mercato e stima l'effetto del rinvio d'imposta nel lungo periodo</div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field">
+              <label for="stressAssetSelect">Asset Soggetto a Shock</label>
+              <select id="stressAssetSelect" onchange="recalculateAll()"></select>
+            </div>
+            <div class="field">
+              <label for="stressShock">Shock Improvviso: <strong id="stressShockLabel">-35%</strong></label>
+              <input type="range" id="stressShock" min="-60" max="200" step="5" value="-35" oninput="recalculateAll()" />
+            </div>
+            <div class="field">
+              <label for="dragYears">Orizzonte Tax-Drag</label>
+              <select id="dragYears" onchange="recalculateAll()">
+                <option value="10" selected>10 Anni</option>
+                <option value="15">15 Anni</option>
+                <option value="20">20 Anni</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dragReturn">Rendimento Annuo Atteso: <strong id="dragReturnLabel">7,0%</strong></label>
+              <input type="range" id="dragReturn" min="3" max="12" step="0.5" value="7" oninput="recalculateAll()" />
+            </div>
+          </div>
+
+          <div id="stressResultBox" class="alert alert-info"></div>
+
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:14px;">Valore se liquidi tutto (entrambi al netto delle tasse finali): PAC senza vendite vs ribilanciamento annuo con vendita</strong>
+              <span class="badge badge-ok" id="taxDragDeltaBadge">Differenza stimata: +0 €</span>
+            </div>
+            <canvas id="taxDragCanvas" width="900" height="300"></canvas>
+            <p class="chart-note">Entrambe le curve mostrano il valore <strong>al netto dell'imposta che pagheresti liquidando tutto</strong> in quell'anno, con lo stesso rendimento e gli stessi versamenti. Ipotesi semplificate: rendimento costante, nella strategia con vendita il 14% del portafoglio viene venduto e riacquistato ogni anno, aliquota unica del 26%, nessuna commissione, nessuna minusvalenza. La differenza nasce solo dal rinvio dell'imposta (l'imposta non pagata subito resta investita), non da tasse annullate. Risultati ipotetici, non previsioni.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: DIARIO PAC, EXPORT CSV/PDF & BACKUP ================= -->
+    <section id="tab4" class="tab-panel">
+      <div class="module-wrap">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Diario Eseguiti PAC, Export Excel Italia &amp; Backup Locale</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" type="button" onclick="logPacSnapshot()">✓ Registra Eseguito del Mese</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="exportCSV()">📥 Export CSV (Excel IT)</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="window.print()">🖨️ Stampa / Report PDF</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="exportBackupJSON()">💾 Backup JSON</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">
+                📂 Ripristina JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Eseguiti Registrati</div>
+              <div class="kpi-value" id="journalCount">0</div>
+              <div class="kpi-sub">Salvati nel tuo browser</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Totale Investito nel Diario</div>
+              <div class="kpi-value" id="journalInvested">0 €</div>
+              <div class="kpi-sub">Esportabile in CSV</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="kpi-label">Imposta rinviata (cumulata)</div>
+              <div class="kpi-value" id="journalTaxSaved">0 €</div>
+              <div class="kpi-sub">Stima: imposte non pagate oggi, dovute alla vendita futura</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Portafoglio</th>
+                  <th class="num">Controvalore</th>
+                  <th class="num">Versato PAC</th>
+                  <th class="num">Imposta rinviata</th>
+                  <th class="num">Drift Max</th>
+                  <th class="center">Elimina</th>
+                </tr>
+              </thead>
+              <tbody id="journalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqSection" class="no-print">
+      <h3 style="font-size:17px;font-weight:900;margin-bottom:12px;">Domande frequenti</h3>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Ribilanciare con il PAC fa pagare meno tasse?</h4>
+          <p>Non le annulla: evita solo di <strong>realizzare</strong> plusvalenze adesso. L'imposta sulle plusvalenze latenti è rinviata e sarà dovuta quando venderai. Il vantaggio possibile è che il capitale non versato oggi resta investito nel frattempo.</p>
+        </div>
+        <div class="faq-item">
+          <h4>È gratuito? Serve un account?</h4>
+          <p>Sì, è gratuito e tutte le funzioni sono libere. Non serve alcun account e non c'è nessun pagamento.</p>
+        </div>
+        <div class="faq-item">
+          <h4>I miei dati vengono inviati da qualche parte?</h4>
+          <p>No. I dati restano nel tuo browser (<code>localStorage</code>): nessun server, nessun tracker, nessun cookie. Puoi esportare un backup JSON o cancellare i dati del sito in qualsiasi momento.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Le regole fiscali sono complete?</h4>
+          <p>No, sono semplificate a scopo educativo (es. ETF armonizzati: guadagni = redditi di capitale; minusvalenze = redditi diversi; titoli di Stato al 12,5%; cripto-attività al 33% dal 2026). Il tuo caso concreto va verificato con l'intermediario o un commercialista.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>RibilanciaPAC</strong> — Strumento educativo e gratuito di simulazione matematica. <strong>Non è consulenza finanziaria né fiscale</strong> e non fornisce raccomandazioni personalizzate su strumenti finanziari: verifica con un professionista abilitato o con il tuo intermediario prima di qualsiasi operazione.<br />
+    <strong>Privacy:</strong> i dati inseriti restano nel tuo browser (localStorage); nessun tracker, nessun cookie, nessun invio di dati.
+  </footer>
+
+  <!-- QUICK PASTE EXCEL/CSV MODAL -->
+  <div class="modal-backdrop" id="quickPasteModal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeModal('quickPasteModal')">×</button>
+      <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">Incolla Rapido da Excel / Google Sheets / CSV</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px;">
+        Incolla una riga per asset usando virgola, punto e virgola o TAB nel formato:<br />
+        <code>Ticker; ValoreAttuale; PMCTotale; Target%; PrezzoQuota</code>
+      </p>
+      <div class="field" style="margin-bottom:12px;">
+        <textarea id="quickPasteArea" rows="6" placeholder="VWCE; 18000; 14500; 60; 134&#10;BTP-2034; 7500; 7200; 25; 100&#10;SGLD; 4500; 3800; 15; 245"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-outline" type="button" onclick="closeModal('quickPasteModal')">Annulla</button>
+        <button class="btn btn-primary" type="button" onclick="applyQuickPaste()">Importa nel Portafoglio</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       COSTANTI FISCALI ITALIANE 2026
+       ========================================================================= */
+    const TAX_TYPES = {
+      etf_26:    { label: "ETF UCITS (26% • Cap.)", rate: 0.26,  compensable: false, coeff: 0,      bucket: "cap",   short: "Reddito di Capitale (NO zainetto)" },
+      etf_125:   { label: "ETF Titoli Stato (12,5% • Cap.)", rate: 0.125, compensable: false, coeff: 0,      bucket: "cap",   short: "Reddito di Capitale (NO zainetto)" },
+      azione:    { label: "Azione Singola (26% • Div.)", rate: 0.26,  compensable: true,  coeff: 1.0,    bucket: "div",   short: "Reddito Diverso (100% zainetto)" },
+      etc:       { label: "ETC / ETN / Certif. (26% • Div.)", rate: 0.26,  compensable: true,  coeff: 1.0,    bucket: "div",   short: "Reddito Diverso (100% zainetto)" },
+      btp:       { label: "BTP / Titoli Stato (12,5% • Div.)", rate: 0.125, compensable: true,  coeff: 0.125/0.26, bucket: "div", short: "Reddito Diverso (48,08% zainetto)" },
+      crypto:    { label: "Cripto-attività (33% • 2026)", rate: 0.33,  compensable: false, coeff: 0,      bucket: "crypto", short: "Paniere separato Crypto (33%)" }
+    };
+
+    const STORAGE_KEY = "ribilanciapac_state_v3";
+
+    function defaultAssets() {
+      return [
+        { id: uid(), name: "VWCE",     type: "etf_26", value: 16500, pmc: 12800, price: 132,  fractional: false, target: 55 },
+        { id: uid(), name: "SGLD",     type: "etc",    value: 4800,  pmc: 3600,  price: 240,  fractional: false, target: 10 },
+        { id: uid(), name: "BTP-2034", type: "btp",    value: 5700,  pmc: 5400,  price: 100,  fractional: false, target: 25 },
+        { id: uid(), name: "NVDA",     type: "azione", value: 3000,  pmc: 3600,  price: 125,  fractional: false, target: 10 }
+      ];
+    }
+
+    function parseNum(v, min = 0) {
+      if (typeof v === "number") return Number.isFinite(v) ? Math.max(min, v) : min;
+      let s = String(v == null ? "" : v).replace(/[€%\s]/g, "");
+      if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? Math.max(min, n) : min;
+    }
+    function sanitizeAsset(a) {
+      return {
+        id: String((a && a.id) || uid()).replace(/[^\w-]/g, "").slice(0, 40) || uid(),
+        name: String((a && a.name) || "ASSET").slice(0, 60),
+        type: (a && TAX_TYPES[a.type]) ? a.type : "etf_26",
+        value: parseNum(a && a.value), pmc: parseNum(a && a.pmc),
+        price: Math.max(0.01, parseNum(a && a.price, 0.01)),
+        fractional: !!(a && a.fractional),
+        target: Math.min(100, parseNum(a && a.target))
+      };
+    }
+    function sanitizeState(s) {
+      if (!s || !Array.isArray(s.portfolios) || !s.portfolios.length) return null;
+      const portfolios = s.portfolios.map((p, i) => ({
+        id: String(p.id || ("p_" + i)).replace(/[^\w-]/g, "").slice(0, 40) || ("p_" + i),
+        name: String(p.name || ("Portafoglio " + (i + 1))).slice(0, 60),
+        pacMonthly: parseNum(p.pacMonthly), pacExtra: parseNum(p.pacExtra),
+        assets: (Array.isArray(p.assets) && p.assets.length ? p.assets : defaultAssets()).map(sanitizeAsset)
+      }));
+      const journal = (Array.isArray(s.journal) ? s.journal : []).map(j => ({
+        id: String(j.id || "").replace(/[^\w-]/g, "").slice(0, 40) || ("j_" + Math.random().toString(36).slice(2)),
+        date: String(j.date || "").slice(0, 20), portfolio: String(j.portfolio || "").slice(0, 60),
+        totalVal: parseNum(j.totalVal), invested: parseNum(j.invested), taxSaved: parseNum(j.taxSaved), maxDrift: parseNum(j.maxDrift)
+      }));
+      const activePortfolioId = portfolios.some(p => p.id === s.activePortfolioId) ? s.activePortfolioId : portfolios[0].id;
+      return { activePortfolioId, portfolios, journal };
+    }
+    function csvCell(v) {
+      let s = String(v == null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;      // anti CSV/formula injection
+      if (/[;"\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function uid() {
+      return "a_" + Math.random().toString(36).slice(2, 9);
+    }
+
+    let state = loadState();
+    let lastMetrics = { taxSaved: 0, maxDrift: 0, totalVal: 0 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = sanitizeState(JSON.parse(raw));
+          if (parsed) return parsed;
+        }
+      } catch (e) {}
+      return {
+        activePortfolioId: "p_core",
+        portfolios: [
+          { id: "p_core", name: "Portafoglio Core PAC", pacMonthly: 600, pacExtra: 0, assets: defaultAssets() }
+        ],
+        journal: []
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getActivePortfolio() {
+      return state.portfolios.find(p => p.id === state.activePortfolioId) || state.portfolios[0];
+    }
+
+
+    /* =========================================================================
+       FORMATTING HELPERS
+       ========================================================================= */
+    function fmtEur(n, decimals = 2) {
+      const val = Number.isFinite(n) ? n : 0;
+      return val.toLocaleString("it-IT", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + " €";
+    }
+    function fmtPct(n, decimals = 1, signed = false) {
+      const val = Number.isFinite(n) ? n : 0;
+      const sign = signed && val > 0 ? "+" : "";
+      return sign + val.toLocaleString("it-IT", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + "%";
+    }
+
+    /* =========================================================================
+       UI INITIALIZATION & PRICING SYNC
+       ========================================================================= */
+    function initApp() {
+      renderPortfolioSwitcher();
+      syncGlobalInputs();
+      renderPortfolioTable();
+      recalculateAll();
+
+    }
+
+
+
+    function renderPortfolioSwitcher() {
+      const sel = document.getElementById("portfolioSelect");
+      sel.innerHTML = state.portfolios.map(p =>
+        `<option value="${escapeHtml(p.id)}" ${p.id === state.activePortfolioId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+      ).join("");
+    }
+
+    function syncGlobalInputs() {
+      const pf = getActivePortfolio();
+      document.getElementById("pacMonthlyInput").value = pf.pacMonthly;
+      document.getElementById("pacExtraInput").value = pf.pacExtra || 0;
+    }
+
+    function switchPortfolio(id) {
+      state.activePortfolioId = id;
+      saveState();
+      syncGlobalInputs();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    function addNewPortfolio() {
+      const name = prompt("Nome del nuovo portafoglio (es. Comparto BTP, Satelliti/Crypto):", "Portafoglio " + (state.portfolios.length + 1));
+      if (!name || !name.trim()) return;
+      const newPf = {
+        id: "p_" + Date.now(),
+        name: name.trim(),
+        pacMonthly: 300,
+        pacExtra: 0,
+        assets: [
+          { id: uid(), name: "SWDA", type: "etf_26", value: 5000, pmc: 4500, price: 102, fractional: false, target: 70 },
+          { id: uid(), name: "BTP-2030", type: "btp", value: 2500, pmc: 2450, price: 98, fractional: false, target: 30 }
+        ]
+      };
+      state.portfolios.push(newPf);
+      state.activePortfolioId = newPf.id;
+      saveState();
+      renderPortfolioSwitcher();
+      syncGlobalInputs();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    function onGlobalParamChange() {
+      const pf = getActivePortfolio();
+      pf.pacMonthly = parseNum(document.getElementById("pacMonthlyInput").value);
+      pf.pacExtra = parseNum(document.getElementById("pacExtraInput").value);
+      saveState();
+      recalculateAll();
+    }
+
+    /* =========================================================================
+       PORTFOLIO TABLE RENDERING & CRUD
+       ========================================================================= */
+    function renderPortfolioTable() {
+      const pf = getActivePortfolio();
+      const tbody = document.getElementById("portfolioTbody");
+      const totalVal = pf.assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
+
+      tbody.innerHTML = pf.assets.map((a, idx) => {
+        const curWeight = totalVal > 0 ? (a.value / totalVal) * 100 : 0;
+        const drift = curWeight - a.target;
+        const driftClass = Math.abs(drift) < 1 ? "muted" : (drift > 0 ? "neg" : "pos");
+        const opts = Object.entries(TAX_TYPES).map(([k, v]) =>
+          `<option value="${k}" ${a.type === k ? "selected" : ""}>${v.label}</option>`
+        ).join("");
+
+        return `
+          <tr>
+            <td><input type="text" value="${escapeHtml(a.name)}" oninput="updateAsset(${idx}, 'name', this.value)" /></td>
+            <td><select onchange="updateAsset(${idx}, 'type', this.value)">${opts}</select></td>
+            <td><input type="text" inputmode="decimal" value="${parseNum(a.value)}" oninput="updateAsset(${idx}, 'value', parseNum(this.value))" /></td>
+            <td><input type="text" inputmode="decimal" value="${parseNum(a.pmc)}" oninput="updateAsset(${idx}, 'pmc', parseNum(this.value))" /></td>
+            <td><input type="text" inputmode="decimal" value="${parseNum(a.price, 0.01)}" oninput="updateAsset(${idx}, 'price', Math.max(0.01, parseNum(this.value, 0.01)))" /></td>
+            <td class="center"><input type="checkbox" ${a.fractional ? "checked" : ""} onchange="updateAsset(${idx}, 'fractional', this.checked)" title="Quote frazionabili (se il tuo intermediario le consente)" /></td>
+            <td><input type="text" inputmode="decimal" value="${parseNum(a.target)}" oninput="updateAsset(${idx}, 'target', Math.min(100, parseNum(this.value)))" /></td>
+            <td class="num" id="cellWeight_${idx}">${fmtPct(curWeight, 1)}</td>
+            <td class="num ${driftClass}" id="cellDrift_${idx}">${fmtPct(drift, 1, true)}</td>
+            <td class="center no-print"><button class="btn-danger-ghost" type="button" onclick="removeAsset(${idx})" title="Rimuovi">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      const badge = document.getElementById("assetLimitBadge");
+      badge.textContent = `${pf.assets.length} asset`;
+      badge.className = "badge badge-free";
+      labelTables();
+    }
+
+    function updateAsset(idx, field, val) {
+      const pf = getActivePortfolio();
+      if (!pf.assets[idx]) return;
+      pf.assets[idx][field] = val;
+      saveState();
+      recalculateAll();
+    }
+
+    function addAssetRow() {
+      const pf = getActivePortfolio();
+      pf.assets.push({
+        id: uid(),
+        name: "NUOVO-" + (pf.assets.length + 1),
+        type: "etf_26",
+        value: 1000,
+        pmc: 1000,
+        price: 50,
+        fractional: false,
+        target: 0
+      });
+      saveState();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    function removeAsset(idx) {
+      const pf = getActivePortfolio();
+      if (pf.assets.length <= 1) return;
+      pf.assets.splice(idx, 1);
+      saveState();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    function normalizeTargets() {
+      const pf = getActivePortfolio();
+      const sum = pf.assets.reduce((s, a) => s + (Number(a.target) || 0), 0);
+      if (sum <= 0) {
+        const eq = +(100 / pf.assets.length).toFixed(1);
+        pf.assets.forEach((a, i) => a.target = i === pf.assets.length - 1 ? +(100 - eq * (pf.assets.length - 1)).toFixed(1) : eq);
+      } else {
+        let acc = 0;
+        pf.assets.forEach((a, i) => {
+          if (i === pf.assets.length - 1) {
+            a.target = Math.max(0, +(100 - acc).toFixed(1));
+          } else {
+            const norm = +((a.target / sum) * 100).toFixed(1);
+            a.target = norm;
+            acc += norm;
+          }
+        });
+      }
+      saveState();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    function resetDemoPortfolio() {
+      const pf = getActivePortfolio();
+      pf.pacMonthly = 600;
+      pf.pacExtra = 0;
+      pf.assets = defaultAssets();
+      saveState();
+      syncGlobalInputs();
+      renderPortfolioTable();
+      recalculateAll();
+    }
+
+    /* =========================================================================
+       CORE FINANCIAL & TAX CALCULATIONS
+       ========================================================================= */
+    function recalculateAll() {
+      const pf = getActivePortfolio();
+      const rawTargetSum = pf.assets.reduce((s, a) => s + parseNum(a.target), 0);
+      // Copia "pulita" per i calcoli: valori >= 0, pesi normalizzati a 100 (equipesati se tutti 0)
+      const assets = pf.assets.map(a => {
+        const c = sanitizeAsset(a);
+        c.target = rawTargetSum > 0 ? (parseNum(a.target) / rawTargetSum) * 100 : 100 / pf.assets.length;
+        return c;
+      });
+      const pacMonthly = pf.pacMonthly || 0;
+      const budgetNow = pacMonthly + (pf.pacExtra || 0);
+      document.getElementById("totalBudgetDisplay").textContent = fmtEur(budgetNow, 2);
+
+      const totalVal = assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
+      const totalPmc = assets.reduce((s, a) => s + (Number(a.pmc) || 0), 0);
+      const totalTarget = rawTargetSum;
+      const unrealized = totalVal - totalPmc;
+      const unrealizedPct = totalPmc > 0 ? (unrealized / totalPmc) * 100 : 0;
+
+      // Update inline weight & drift cells without rebuilding inputs (preserves cursor focus)
+      let maxDrift = 0;
+      assets.forEach((a, idx) => {
+        const curW = totalVal > 0 ? (a.value / totalVal) * 100 : 0; // a.target qui e' gia' normalizzato
+        const drift = curW - a.target;
+        if (Math.abs(drift) > maxDrift) maxDrift = Math.abs(drift);
+        const wCell = document.getElementById("cellWeight_" + idx);
+        const dCell = document.getElementById("cellDrift_" + idx);
+        if (wCell) wCell.textContent = fmtPct(curW, 1);
+        if (dCell) {
+          dCell.textContent = fmtPct(drift, 1, true);
+          dCell.className = "num " + (Math.abs(drift) < 1 ? "muted" : (drift > 0 ? "neg" : "pos"));
+        }
+      });
+
+      // Weight status warning
+      const wStatus = document.getElementById("weightSumStatus");
+      if (Math.abs(totalTarget - 100) > 0.05) {
+        wStatus.innerHTML = `<span class="neg">⚠️ Somma pesi target: <strong>${fmtPct(totalTarget, 1)}</strong> — i calcoli usano pesi riproporzionati a 100%${totalTarget <= 0 ? " (tutti uguali)" : ""}. Clicca "Normalizza 100%" per salvarli.</span>`;
+      } else {
+        wStatus.innerHTML = `<span class="pos">✓ Somma pesi target: <strong>100,0%</strong></span>`;
+      }
+
+      // Normalize weights internally for math stability
+      const normFactor = 1; // i target in "assets" sono gia' normalizzati
+
+      // 1. SCENARIO B: Traditional Rebalance (Sell overweight immediately)
+      let totalTaxScenarioB = 0;
+      const taxBByAsset = assets.map(a => {
+        const tgtFrac = (a.target * normFactor) / 100;
+        const idealVal = totalVal * tgtFrac;
+        const excess = a.value - idealVal;
+        if (excess <= 0 || a.value <= 0) return 0;
+        const gainRatio = Math.max(0, (a.value - a.pmc) / a.value);
+        const realizedGain = excess * gainRatio;
+        const taxRate = (TAX_TYPES[a.type] || TAX_TYPES.etf_26).rate;
+        const tax = realizedGain * taxRate;
+        totalTaxScenarioB += tax;
+        return tax;
+      });
+
+      // 2. SCENARIO A: PAC no-sell allocation (water-filling / deficit proportional on post-PAC value)
+      const postVal = totalVal + budgetNow;
+      const deficits = assets.map(a => {
+        const tgtFrac = (a.target * normFactor) / 100;
+        return Math.max(0, postVal * tgtFrac - a.value);
+      });
+      const sumDeficits = deficits.reduce((s, d) => s + d, 0);
+      const pacAllocations = assets.map((a, i) => {
+        if (budgetNow <= 0) return 0;
+        if (sumDeficits > 0) return (deficits[i] / sumDeficits) * budgetNow;
+        return ((a.target * normFactor) / 100) * budgetNow;
+      });
+
+      // Estimate months to reach <1.5% max drift using monthly PAC only
+      const monthsEst = estimateMonthsToBalance(assets, pacMonthly, normFactor);
+
+      // Update Top KPIs
+      lastMetrics = { taxSaved: totalTaxScenarioB, maxDrift, totalVal };
+      document.getElementById("kpiTotalVal").textContent = fmtEur(totalVal, 0);
+      document.getElementById("kpiAssetCount").textContent = `${assets.length} strumenti nel portafoglio`;
+      document.getElementById("kpiUnrealized").textContent = fmtEur(unrealized, 0);
+      document.getElementById("kpiUnrealized").className = "kpi-value " + (unrealized >= 0 ? "pos" : "neg");
+      document.getElementById("kpiUnrealizedPct").textContent = `${fmtPct(unrealizedPct, 1, true)} su PMC totale`;
+      document.getElementById("kpiTaxSaved").textContent = fmtEur(totalTaxScenarioB, 0);
+      document.getElementById("kpiMaxDrift").textContent = fmtPct(maxDrift, 1);
+      document.getElementById("kpiMonthsToTarget").textContent = pacMonthly > 0
+        ? (monthsEst === 0 ? "Già in equilibrio (±1,5%)" : (monthsEst > 36 ? "> 36 mesi con solo PAC" : `~${monthsEst} ${monthsEst === 1 ? "mese" : "mesi"} per rientrare`))
+        : "Inserisci una rata PAC > 0";
+
+      // Update Scenario A vs B cards
+      document.getElementById("scATax").textContent = "0,00 €";
+      document.getElementById("scBTax").textContent = fmtEur(totalTaxScenarioB, 2);
+
+      // Render Free PAC Table
+      document.getElementById("freePacTbody").innerHTML = assets.map((a, i) => {
+        const tgtFrac = (a.target * normFactor) / 100;
+        const diffNow = a.value - totalVal * tgtFrac; // positive = excess, negative = deficit
+        const buyAmt = pacAllocations[i];
+        const postW = postVal > 0 ? ((a.value + buyAmt) / postVal) * 100 : 0;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(a.name)}</strong> <span class="muted">(${fmtPct(a.target, 0)})</span></td>
+            <td class="num ${diffNow > 0 ? 'neg' : 'pos'}">${diffNow > 0 ? "+" : ""}${fmtEur(diffNow, 0)}</td>
+            <td class="num"><strong>${fmtEur(buyAmt, 2)}</strong></td>
+            <td class="num">${fmtPct(postW, 1)}</td>
+            <td class="num ${taxBByAsset[i] > 0 ? 'neg' : 'muted'}">${fmtEur(taxBByAsset[i], 2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Aggiorna i moduli avanzati
+      renderExecutionOptimizer(assets, pacAllocations, budgetNow, normFactor, totalVal);
+      renderProjection12Months(assets, pacMonthly, normFactor);
+      renderFiscalEngine(assets, totalVal, normFactor);
+      renderStressAndTaxDrag(assets, totalVal, pacMonthly, normFactor);
+      renderJournalTable();
+      labelTables();
+    }
+
+    function estimateMonthsToBalance(assets, pacMonthly, normFactor) {
+      if (pacMonthly <= 0) return 99;
+      let vals = assets.map(a => Number(a.value) || 0);
+      for (let m = 0; m <= 36; m++) {
+        const tot = vals.reduce((s, v) => s + v, 0);
+        if (tot <= 0) return 0;
+        const maxD = Math.max(...assets.map((a, i) => Math.abs((vals[i] / tot) * 100 - a.target * normFactor)));
+        if (maxD <= 1.5) return m;
+        const postT = tot + pacMonthly;
+        const defs = assets.map((a, i) => Math.max(0, postT * ((a.target * normFactor) / 100) - vals[i]));
+        const sumD = defs.reduce((s, d) => s + d, 0);
+        vals = vals.map((v, i) => v + (sumD > 0 ? (defs[i] / sumD) * pacMonthly : pacMonthly * ((assets[i].target * normFactor) / 100)));
+      }
+      return 37;
+    }
+
+    /* =========================================================================
+       MODULO 1: EXECUTION OPTIMIZER (WHOLE SHARES + BROKER FEES)
+       ========================================================================= */
+    function applyBrokerPreset(preset) {
+      const pctEl = document.getElementById("commPct");
+      const minEl = document.getElementById("commMin");
+      if (preset === "var019") { pctEl.value = "0,19"; minEl.value = "1,50"; }
+      else if (preset === "fix500") { pctEl.value = "0"; minEl.value = "5,00"; }
+      else if (preset === "fix295") { pctEl.value = "0"; minEl.value = "2,95"; }
+      else if (preset === "fix1900") { pctEl.value = "0"; minEl.value = "19,00"; }
+      else if (preset === "fix100") { pctEl.value = "0"; minEl.value = "1,00"; }
+      recalculateAll();
+    }
+
+    function calcFee(amount, pct, minFee) {
+      if (amount <= 0) return 0;
+      return Math.max(minFee, amount * (pct / 100));
+    }
+
+    function renderExecutionOptimizer(assets, theoreticalBuys, budgetNow, normFactor, totalVal) {
+      const commPct = parseNum(document.getElementById("commPct").value);
+      const commMin = parseNum(document.getElementById("commMin").value);
+      const maxFeeRatio = parseFloat(document.getElementById("maxFeeRatio").value) || 0.8;
+      document.getElementById("maxFeeRatioLabel").textContent = fmtPct(maxFeeRatio, 1);
+
+      // Step 1: Identify eligible candidates sorted by theoretical buy descending
+      let candidates = assets.map((a, i) => ({
+        idx: i,
+        asset: a,
+        theo: theoreticalBuys[i],
+        price: Math.max(0.01, Number(a.price) || 1),
+        shares: 0,
+        spent: 0,
+        fee: 0,
+        status: "Nessun ordine"
+      })).filter(c => c.theo > 1).sort((a, b) => b.theo - a.theo);
+
+      // Filter out inefficient micro-orders and redistribute their budget to top deficit candidates
+      let active = [...candidates];
+      let skipped = [];
+
+      while (active.length > 0) {
+        const totalTheo = active.reduce((s, c) => s + c.theo, 0);
+        let droppedOne = false;
+        // Reallocate budget proportionally among active
+        for (let i = active.length - 1; i >= 0; i--) {
+          const c = active[i];
+          const alloc = (c.theo / totalTheo) * budgetNow;
+          const achievable = c.asset.fractional ? alloc : Math.floor(alloc / c.price) * c.price;
+          const fee = calcFee(achievable, commPct, commMin);
+          const ratio = achievable > 0 ? (fee / achievable) * 100 : 999;
+
+          if (achievable <= 0 || (ratio > maxFeeRatio && active.length > 1)) {
+            c.status = achievable <= 0
+              ? `Saltato (1 quota = ${fmtEur(c.price, 0)})`
+              : `Saltato (comm. ${fmtPct(ratio, 2)} > ${fmtPct(maxFeeRatio, 1)})`;
+            skipped.push(c);
+            active.splice(i, 1);
+            droppedOne = true;
+            break;
+          }
+        }
+        if (!droppedOne) break;
+      }
+
+      // Compute final discrete orders for active candidates
+      let remainingCash = budgetNow;
+      let totalFees = 0;
+      const sumActiveTheo = active.reduce((s, c) => s + c.theo, 0);
+
+      active.forEach(c => {
+        const targetCash = sumActiveTheo > 0 ? (c.theo / sumActiveTheo) * budgetNow : 0;
+        const usableCash = Math.min(remainingCash, targetCash);
+        if (c.asset.fractional) {
+          c.shares = +(usableCash / c.price).toFixed(4);
+          c.spent = usableCash;
+        } else {
+          c.shares = Math.floor(usableCash / c.price);
+          c.spent = c.shares * c.price;
+        }
+        remainingCash -= c.spent;
+      });
+
+      // Greedy pass: use any leftover cash to buy +1 share on the active asset with highest remaining deficit
+      let boughtMore = true;
+      while (boughtMore) {
+        boughtMore = false;
+        for (const c of active) {
+          if (!c.asset.fractional && remainingCash >= c.price) {
+            c.shares += 1;
+            c.spent += c.price;
+            remainingCash -= c.price;
+            boughtMore = true;
+            break;
+          }
+        }
+      }
+
+      // Le commissioni escono dalla stessa liquidita': se spesa+commissioni > budget, togli quote
+      const overBudget = () => active.reduce((s, c) => s + c.spent + calcFee(c.spent, commPct, commMin), 0) - budgetNow;
+      let guard = 0;
+      while (overBudget() > 0.005 && guard++ < 10000) {
+        const c = active.filter(x => x.spent > 0).sort((x, y) => y.spent - x.spent)[0];
+        if (!c) break;
+        if (c.asset.fractional) {
+          c.spent = Math.max(0, c.spent - overBudget());
+          c.shares = +(c.spent / c.price).toFixed(4);
+        } else { c.shares -= 1; c.spent = c.shares * c.price; }
+      }
+      remainingCash = budgetNow - active.reduce((s, c) => s + c.spent + calcFee(c.spent, commPct, commMin), 0);
+
+      active.forEach(c => {
+        c.fee = calcFee(c.spent, commPct, commMin);
+        totalFees += c.fee;
+        const ratio = c.spent > 0 ? (c.fee / c.spent) * 100 : 0;
+        if (c.spent <= 0) {
+          c.status = `Budget insuff. (1 quota = ${fmtEur(c.price, 0)})`;
+        } else if (ratio > maxFeeRatio) {
+          c.status = `⚠️ Comm. alta (${fmtPct(ratio, 2)}) — valuta PAC bimestrale`;
+        } else {
+          c.status = `✓ Eseguibile`;
+        }
+      });
+
+      const orderMap = new Map();
+      [...active, ...skipped].forEach(c => orderMap.set(c.idx, c));
+
+      const totalSpent = active.reduce((s, c) => s + c.spent, 0);
+      const avgFeePct = totalSpent > 0 ? (totalFees / totalSpent) * 100 : 0;
+
+      const summaryEl = document.getElementById("execSummaryAlert");
+      if (totalSpent > 0) {
+        summaryEl.className = avgFeePct > maxFeeRatio ? "alert alert-warn" : "alert alert-ok";
+        summaryEl.innerHTML = `<strong>Piano eseguibile:</strong> Investi <strong>${fmtEur(totalSpent, 2)}</strong> con <strong>${fmtEur(totalFees, 2)}</strong> di commissioni totali (${fmtPct(avgFeePct, 2)}). <strong>Residuo liquidità (al netto delle commissioni) da riportare al mese prossimo: ${fmtEur(Math.max(0, remainingCash), 2)}</strong>.`;
+      } else {
+        summaryEl.className = "alert alert-warn";
+        summaryEl.innerHTML = `Con il budget attuale (${fmtEur(budgetNow, 2)}) e i prezzi unitari inseriti non è possibile comprare quote intere efficienti. Accantona la liquidità e investi il mese prossimo (PAC bimestrale).`;
+      }
+
+      document.getElementById("execOrdersTbody").innerHTML = assets.map((a, i) => {
+        const o = orderMap.get(i);
+        if (!o) {
+          return `
+            <tr>
+              <td><strong>${escapeHtml(a.name)}</strong></td>
+              <td class="num">${fmtEur(a.price, 2)}</td>
+              <td class="num muted">0</td>
+              <td class="num muted">0,00 €</td>
+              <td class="num muted">0,00 €</td>
+              <td class="num muted">-</td>
+              <td><span class="badge badge-free">Sovrappeso (non comprare)</span></td>
+            </tr>
+          `;
+        }
+        const ratio = o.spent > 0 ? (o.fee / o.spent) * 100 : 0;
+        const badgeCls = o.status.startsWith("✓") ? "badge-ok" : (o.status.startsWith("Saltato") ? "badge-warn" : "badge-danger");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(a.name)}</strong></td>
+            <td class="num">${fmtEur(o.price, 2)}</td>
+            <td class="num"><strong>${o.asset.fractional ? o.shares.toFixed(3) : o.shares}</strong></td>
+            <td class="num"><strong>${fmtEur(o.spent, 2)}</strong></td>
+            <td class="num">${fmtEur(o.fee, 2)}</td>
+            <td class="num ${ratio > maxFeeRatio ? 'neg' : 'pos'}">${o.spent > 0 ? fmtPct(ratio, 2) : "-"}</td>
+            <td><span class="badge ${badgeCls}">${o.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderProjection12Months(assets, pacMonthly, normFactor) {
+      let vals = assets.map(a => Number(a.value) || 0);
+      const rows = [];
+      for (let m = 1; m <= 12; m++) {
+        const curTot = vals.reduce((s, v) => s + v, 0);
+        const postT = curTot + pacMonthly;
+        const defs = assets.map((a, i) => Math.max(0, postT * ((a.target * normFactor) / 100) - vals[i]));
+        const sumD = defs.reduce((s, d) => s + d, 0);
+        const buys = assets.map((a, i) => pacMonthly <= 0 ? 0 : (sumD > 0 ? (defs[i] / sumD) * pacMonthly : pacMonthly * ((a.target * normFactor) / 100)));
+        vals = vals.map((v, i) => v + buys[i]);
+        const newTot = vals.reduce((s, v) => s + v, 0);
+        const maxD = newTot > 0 ? Math.max(...assets.map((a, i) => Math.abs((vals[i] / newTot) * 100 - a.target * normFactor))) : 0;
+
+        const topBuys = assets
+          .map((a, i) => ({ name: a.name, amt: buys[i] }))
+          .filter(x => x.amt >= 1)
+          .sort((a, b) => b.amt - a.amt)
+          .slice(0, 3)
+          .map(x => `${escapeHtml(x.name)}: ${fmtEur(x.amt, 0)}`)
+          .join(" • ");
+
+        const eqBadge = maxD <= 1.5
+          ? `<span class="badge badge-ok">In Target</span>`
+          : (maxD <= 4 ? `<span class="badge badge-info">Convergente</span>` : `<span class="badge badge-warn">Ribilanciamento</span>`);
+
+        rows.push(`
+          <tr>
+            <td><strong>Mese ${m}</strong></td>
+            <td class="num">${fmtEur(newTot, 0)}</td>
+            <td>${topBuys || '<span class="muted">Nessun versamento</span>'}</td>
+            <td class="num">${fmtPct(maxD, 1)}</td>
+            <td class="center">${eqBadge}</td>
+          </tr>
+        `);
+      }
+      document.getElementById("proj12Tbody").innerHTML = rows.join("");
+    }
+
+    /* =========================================================================
+       MODULO 2: ITALIAN ZAINETTO FISCALE & HYBRID STRATEGY
+       ========================================================================= */
+    function renderFiscalEngine(assets, totalVal, normFactor) {
+      let zainetto = parseNum(document.getElementById("zainettoInput").value);
+      const expiryYear = parseInt(document.getElementById("zainettoExpiry").value, 10) || 2026;
+      const bandPct = parseFloat(document.getElementById("hybridBand").value) || 5;
+      const btpPrice = Math.min(99.5, Math.max(50, parseNum(document.getElementById("btpPriceSim").value) || 95));
+
+      document.getElementById("hybridBandLabel").textContent = `±${bandPct}%`;
+      document.getElementById("hybridBandTxt").textContent = bandPct;
+
+      // BTP Recovery Calculator
+      const btpCoeff = 0.125 / 0.26; // 48.0769%
+      const btpGainNeeded = zainetto / btpCoeff;
+      const btpNominalNeeded = btpPrice < 100 ? btpGainNeeded / ((100 - btpPrice) / 100) : 0;
+      document.getElementById("btpRecoveryVal").textContent = zainetto > 0
+        ? `${fmtEur(btpNominalNeeded, 0)} nominale BTP`
+        : "Nessuna minusvalenza inserita";
+      document.getElementById("btpRecoveryDesc").textContent = zainetto > 0
+        ? `Per compensare ${fmtEur(zainetto, 0)} servono ${fmtEur(zainetto, 0)} di gain su Azioni/ETC (1:1) oppure ${fmtEur(btpGainNeeded, 0)} di scarto BTP acquistati a ${btpPrice.toFixed(2)} (coeff. 48,08%). Risparmio d'imposta massimo: ${fmtEur(zainetto * 0.26, 0)}. Attenzione: la plusvalenza su un BTP comprato sotto la pari si realizza solo alla vendita o al rimborso (anche anni dopo, magari oltre la scadenza dello zainetto) e l'eventuale scarto di emissione è reddito di capitale, non compensabile.`
+        : "Inserisci l'importo del tuo zainetto fiscale per calcolare il capitale di recupero.";
+
+      let remainingZainetto = zainetto;
+      let totalHybridTax = 0;
+      let totalTaxSavedByZainetto = 0;
+      const alerts = [];
+
+      if (zainetto > 0 && expiryYear === 2026) {
+        alerts.push(`<div class="alert alert-danger"><strong>⏰ Minusvalenze in scadenza il 31/12/2026:</strong> Hai ${fmtEur(zainetto, 0)} nello zainetto fiscale (valore reale ${fmtEur(zainetto * 0.26, 0)} di imposte). Con regolamento T+2 l'operazione deve essere regolata entro il 31/12: controlla sul calendario di Borsa Italiana e con il tuo intermediario l'ultimo giorno di negoziazione utile, senza ridurti agli ultimi giorni.</div>`);
+      }
+
+      const rowsHtml = assets.map(a => {
+        const meta = TAX_TYPES[a.type] || TAX_TYPES.etf_26;
+        const tgtPct = a.target * normFactor;
+        const curPct = totalVal > 0 ? (a.value / totalVal) * 100 : 0;
+        const drift = curPct - tgtPct;
+        const unrealized = a.value - a.pmc;
+
+        // Hybrid strategy sells only portion exceeding +bandPct
+        let sellAmt = 0;
+        if (drift > bandPct && totalVal > 0) {
+          sellAmt = ((drift - bandPct) / 100) * totalVal;
+        }
+
+        let realizedGain = 0;
+        if (sellAmt > 0 && a.value > 0) {
+          realizedGain = sellAmt * ((a.value - a.pmc) / a.value);
+        }
+
+        let compensated = 0;
+        let effectiveTax = 0;
+        let diagnosis = "";
+
+        if (unrealized < -50) {
+          // Tax-loss harvesting alert!
+          const lossCoeff = a.type === "btp" || a.type === "etf_125" ? 0.125 / 0.26 : 1; // titoli di Stato/white list: 48,08%
+          const potCredit = Math.abs(unrealized) * lossCoeff * 0.26;
+          const usable = a.type === "crypto"
+            ? "compensabile solo con future plusvalenze da cripto-attività (lett. c-sexies), entro il quarto anno successivo"
+            : "compensabile solo con future plusvalenze/redditi diversi (azioni, ETC, obbligazioni, BTP) entro il quarto anno successivo — NON con i guadagni da ETF/fondi (redditi di capitale)";
+          alerts.push(`<div class="alert alert-info"><strong>💡 Tax-Loss Harvesting su ${escapeHtml(a.name)}:</strong> perdita latente di ${fmtEur(unrealized, 0)}. Se realizzata genera una minusvalenza ${usable}. Risparmio d'imposta massimo teorico ${fmtEur(potCredit, 0)}, solo se in futuro realizzi plusvalenze compensabili. Valuta commissioni e coerenza con la tua allocazione.</div>`);
+        }
+
+        if (sellAmt > 0 && realizedGain > 0) {
+          if (meta.compensable && remainingZainetto > 0) {
+            // Gain equivalent absorbed from zainetto
+            const zainettoAbsorbable = realizedGain * meta.coeff;
+            const usedZainetto = Math.min(remainingZainetto, zainettoAbsorbable);
+            remainingZainetto -= usedZainetto;
+            const gainCovered = usedZainetto / meta.coeff;
+            compensated = gainCovered;
+            const taxableGain = Math.max(0, realizedGain - gainCovered);
+            effectiveTax = taxableGain * meta.rate;
+            totalTaxSavedByZainetto += gainCovered * meta.rate;
+            diagnosis = `<span class="badge badge-ok">Compensato con zainetto</span>`;
+          } else if (!meta.compensable && meta.bucket === "cap" && zainetto > 0) {
+            effectiveTax = realizedGain * meta.rate;
+            diagnosis = `<span class="badge badge-danger">TRAPPOLA ETF (0% comp.)</span>`;
+            alerts.push(`<div class="alert alert-warn"><strong>⚠️ Trappola Fiscale ETF su ${escapeHtml(a.name)}:</strong> anche se hai ${fmtEur(zainetto, 0)} di minusvalenze nello zainetto, la plusvalenza da ETF UCITS è <em>Reddito di Capitale</em> e paga sempre il ${fmtPct(meta.rate*100, 1)} senza compensare nulla.</div>`);
+          } else {
+            effectiveTax = realizedGain * meta.rate;
+            diagnosis = `<span class="badge badge-warn">Tassato al ${fmtPct(meta.rate*100, 1)}</span>`;
+          }
+        } else if (unrealized < 0) {
+          diagnosis = `<span class="badge badge-info">In perdita (TLH possibile)</span>`;
+        } else {
+          diagnosis = `<span class="badge badge-free">Entro banda ±${bandPct}%</span>`;
+        }
+
+        totalHybridTax += effectiveTax;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(a.name)}</strong></td>
+            <td class="muted">${meta.short}</td>
+            <td class="num ${unrealized >= 0 ? 'pos' : 'neg'}">${unrealized >= 0 ? "+" : ""}${fmtEur(unrealized, 0)}</td>
+            <td class="num">${sellAmt > 0 ? fmtEur(sellAmt, 2) : "-"}</td>
+            <td class="num pos">${compensated > 0 ? fmtEur(compensated, 2) : "-"}</td>
+            <td class="num ${effectiveTax > 0 ? 'neg' : 'pos'}"><strong>${fmtEur(effectiveTax, 2)}</strong></td>
+            <td>${diagnosis}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("fiscalTbody").innerHTML = rowsHtml;
+      document.getElementById("fiscalAlertsContainer").innerHTML = alerts.join("");
+      document.getElementById("hybridTaxNet").textContent = fmtEur(totalHybridTax, 2);
+      document.getElementById("hybridDesc").textContent = totalTaxSavedByZainetto > 0
+        ? `La compensazione con lo zainetto ti abbatte ${fmtEur(totalTaxSavedByZainetto, 2)} di tasse rispetto alla vendita senza zainetto.`
+        : `Imposta totale dovuta applicando la banda di tolleranza ±${bandPct}% (solo eccessi estremi venduti).`;
+    }
+
+    /* =========================================================================
+       MODULO 3: STRESS TEST & 10-20Y TAX-DRAG CANVAS CHART
+       ========================================================================= */
+    function renderStressAndTaxDrag(assets, totalVal, pacMonthly, normFactor) {
+      const sel = document.getElementById("stressAssetSelect");
+      const prevVal = sel.value;
+      sel.innerHTML = assets.map((a, i) => `<option value="${i}">${escapeHtml(a.name)}</option>`).join("");
+      if (prevVal !== "" && assets[prevVal]) sel.value = prevVal;
+      const targetIdx = parseInt(sel.value, 10) || 0;
+
+      const shockPct = parseFloat(document.getElementById("stressShock").value) || 0;
+      const years = parseInt(document.getElementById("dragYears").value, 10) || 10;
+      const annualReturn = parseFloat(document.getElementById("dragReturn").value) || 7;
+
+      document.getElementById("stressShockLabel").textContent = (shockPct > 0 ? "+" : "") + shockPct + "%";
+      document.getElementById("dragReturnLabel").textContent = fmtPct(annualReturn, 1);
+
+      // Compute shock impact
+      const shockedAssets = assets.map((a, i) => ({
+        ...a,
+        value: i === targetIdx ? Math.max(0, a.value * (1 + shockPct / 100)) : a.value
+      }));
+      const shockedTotal = shockedAssets.reduce((s, a) => s + a.value, 0);
+      const aShocked = shockedAssets[targetIdx];
+      const newW = shockedTotal > 0 ? (aShocked.value / shockedTotal) * 100 : 0;
+      const newDrift = newW - (aShocked.target * normFactor);
+      const monthsRecover = estimateMonthsToBalance(shockedAssets, pacMonthly, normFactor);
+
+      document.getElementById("stressResultBox").innerHTML = `
+        <strong>Scenario Stress su ${escapeHtml(aShocked.name)} (${shockPct > 0 ? "+" : ""}${shockPct}%):</strong>
+        il suo peso passa al <strong>${fmtPct(newW, 1)}</strong> (scostamento <strong>${fmtPct(newDrift, 1, true)}</strong> dal target).
+        Con il tuo PAC attuale da ${fmtEur(pacMonthly, 0)}/mese servono circa <strong>${monthsRecover > 36 ? "oltre 36 mesi" : monthsRecover + " mesi"}</strong> per riassorbire lo sbilanciamento senza vendere.
+      `;
+
+      // Simulazione rinvio d'imposta: entrambe le serie al NETTO dell'imposta di liquidazione finale
+      const r = annualReturn / 100;
+      const annualPac = pacMonthly * 12;
+      const turnoverRate = 0.14; // quota venduta e riacquistata ogni anno nella strategia con vendita (ipotesi)
+      const taxRate = 0.26;      // aliquota unica semplificata
+      const startBasis = Math.min(totalVal, assets.reduce((s, a) => s + parseNum(a.pmc), 0)) || totalVal;
+      const netOf = (v, b) => v - Math.max(0, v - b) * taxRate;
+
+      let valPac = totalVal, basisPac = startBasis;
+      let valSell = totalVal, basisSell = startBasis;
+      const seriesPac = [netOf(valPac, basisPac)];
+      const seriesSell = [netOf(valSell, basisSell)];
+
+      for (let y = 1; y <= years; y++) {
+        valPac = valPac * (1 + r) + annualPac; basisPac += annualPac;
+        seriesPac.push(netOf(valPac, basisPac));
+
+        valSell = valSell * (1 + r) + annualPac; basisSell += annualPac;
+        const gainFrac = valSell > 0 ? Math.max(0, (valSell - basisSell) / valSell) : 0;
+        const soldAmt = valSell * turnoverRate;
+        const realizedGain = soldAmt * gainFrac;
+        const taxPaid = realizedGain * taxRate;
+        valSell -= taxPaid;
+        basisSell = basisSell - (soldAmt - realizedGain) + (soldAmt - taxPaid);
+        seriesSell.push(netOf(valSell, basisSell));
+      }
+
+      const deltaNet = seriesPac[years] - seriesSell[years];
+      document.getElementById("taxDragDeltaBadge").textContent = `Differenza al netto delle tasse finali dopo ${years} anni: ${deltaNet >= 0 ? "+" : ""}${fmtEur(deltaNet, 0)} (ipotetica)`;
+      drawTaxDragChart(seriesPac, seriesSell, years);
+    }
+
+    function drawTaxDragChart(seriesPac, seriesSell, years) {
+      const canvas = document.getElementById("taxDragCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = { top: 28, right: 32, bottom: 38, left: 78 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const maxVal = Math.max(...seriesPac, ...seriesSell, 1000) * 1.08;
+      const minVal = Math.min(...seriesPac, ...seriesSell) * 0.9;
+
+      const xPos = i => pad.left + (i / years) * plotW;
+      const yPos = v => pad.top + plotH - ((v - minVal) / (maxVal - minVal || 1)) * plotH;
+
+      // Grid lines
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillStyle = "#64748b";
+      for (let g = 0; g <= 4; g++) {
+        const val = minVal + (g / 4) * (maxVal - minVal);
+        const y = yPos(val);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(W - pad.right, y);
+        ctx.stroke();
+        ctx.textAlign = "right";
+        ctx.fillText(Math.round(val / 1000) + "k €", pad.left - 10, y + 4);
+      }
+
+      // X axis labels
+      ctx.textAlign = "center";
+      const step = years <= 10 ? 1 : 2;
+      for (let i = 0; i <= years; i += step) {
+        ctx.fillText("Anno " + i, xPos(i), H - 14);
+      }
+
+      // Shaded tax-drag gap between curves
+      ctx.beginPath();
+      seriesPac.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+      for (let i = years; i >= 0; i--) ctx.lineTo(xPos(i), yPos(seriesSell[i]));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(13, 148, 136, 0.14)";
+      ctx.fill();
+
+      // Line 1: PAC Zero-Tax
+      ctx.beginPath();
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 3;
+      seriesPac.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+      ctx.stroke();
+
+      // Line 2: Sell Rebalance
+      ctx.beginPath();
+      ctx.strokeStyle = "#e11d48";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      seriesSell.forEach((v, i) => i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Legend
+      ctx.textAlign = "left";
+      ctx.font = "bold 12px -apple-system, sans-serif";
+      ctx.fillStyle = "#0f766e";
+      ctx.fillText(`● PAC senza vendite, netto (${fmtEur(seriesPac[years], 0)})`, pad.left + 8, 18);
+      ctx.fillStyle = "#e11d48";
+      ctx.fillText(`-- Con vendita annua, netto (${fmtEur(seriesSell[years], 0)})`, pad.left + 300, 18);
+    }
+
+    /* =========================================================================
+       MODULO 4: DIARIO PAC, EXPORT CSV, JSON BACKUP & QUICK PASTE
+       ========================================================================= */
+    function logPacSnapshot() {
+      const pf = getActivePortfolio();
+      const budget = (pf.pacMonthly || 0) + (pf.pacExtra || 0);
+      state.journal.unshift({
+        id: "j_" + Date.now(),
+        date: new Date().toLocaleDateString("it-IT"),
+        portfolio: pf.name,
+        totalVal: lastMetrics.totalVal,
+        invested: budget,
+        taxSaved: lastMetrics.taxSaved,
+        maxDrift: lastMetrics.maxDrift
+      });
+      saveState();
+      renderJournalTable();
+    }
+
+    function deleteJournalEntry(id) {
+      state.journal = state.journal.filter(j => j.id !== id);
+      saveState();
+      renderJournalTable();
+    }
+
+    function renderJournalTable() {
+      const tbody = document.getElementById("journalTbody");
+      const totInv = state.journal.reduce((s, j) => s + (j.invested || 0), 0);
+      const totTax = state.journal.reduce((s, j) => s + (j.taxSaved || 0), 0);
+
+      document.getElementById("journalCount").textContent = state.journal.length;
+      document.getElementById("journalInvested").textContent = fmtEur(totInv, 0);
+      document.getElementById("journalTaxSaved").textContent = fmtEur(totTax, 0);
+
+      if (!state.journal.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="center muted" style="padding:18px;">Nessun eseguito registrato. Clicca <strong>"Registra Eseguito del Mese"</strong> dopo aver inviato gli ordini al broker.</td></tr>`;
+        return;
+      }
+      setTimeout(labelTables, 0);
+      tbody.innerHTML = state.journal.map(j => `
+        <tr>
+          <td>${escapeHtml(j.date)}</td>
+          <td><strong>${escapeHtml(j.portfolio)}</strong></td>
+          <td class="num">${fmtEur(j.totalVal, 0)}</td>
+          <td class="num"><strong>${fmtEur(j.invested, 2)}</strong></td>
+          <td class="num pos">${fmtEur(j.taxSaved, 2)}</td>
+          <td class="num">${fmtPct(j.maxDrift, 1)}</td>
+          <td class="center"><button class="btn-danger-ghost" type="button" onclick="deleteJournalEntry('${escapeHtml(j.id)}')">✕</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const pf = getActivePortfolio();
+      const totalVal = pf.assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
+      const budget = (pf.pacMonthly || 0) + (pf.pacExtra || 0);
+      const postVal = totalVal + budget;
+      const rawT = pf.assets.reduce((s, a) => s + parseNum(a.target), 0);
+      const nf = rawT > 0 ? 100 / rawT : 1;
+      if (rawT <= 0) pf.assets.forEach(a => { a.__eq = 100 / pf.assets.length; });
+      const tgtOf = a => rawT > 0 ? parseNum(a.target) * nf : a.__eq;
+      const defs = pf.assets.map(a => Math.max(0, postVal * (tgtOf(a) / 100) - parseNum(a.value)));
+      const sumD = defs.reduce((s, d) => s + d, 0);
+
+      const header = ["Ticker", "Tipologia_Fiscale", "Valore_Attuale_EUR", "PMC_Totale_EUR", "Target_Pct", "Prezzo_Quota_EUR", "Acquisto_PAC_Teorico_EUR"];
+      const lines = [header.join(";")];
+      pf.assets.forEach((a, i) => {
+        const buy = budget <= 0 ? 0 : (sumD > 0 ? (defs[i] / sumD) * budget : budget * (tgtOf(a) / 100));
+        const f = (x, d) => parseNum(x).toFixed(d).replace(".", ",");
+        const row = [
+          csvCell(a.name),
+          csvCell((TAX_TYPES[a.type] || TAX_TYPES.etf_26).label),
+          f(a.value, 2), f(a.pmc, 2), f(a.target, 1), f(a.price, 2), f(buy, 2)
+        ];
+        lines.push(row.join(";"));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      pf.assets.forEach(a => delete a.__eq);
+      downloadBlob(blob, `RibilanciaPAC_${pf.name.replace(/[^\w-]+/g, "_")}.csv`);
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      downloadBlob(blob, `RibilanciaPAC_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          const clean = sanitizeState(imported);
+          if (clean) {
+            state = clean;
+            saveState();
+            renderPortfolioSwitcher();
+            syncGlobalInputs();
+            renderPortfolioTable();
+            recalculateAll();
+            alert("Backup ripristinato correttamente!");
+          } else {
+            alert("File JSON non valido.");
+          }
+        } catch (err) {
+          alert("Errore lettura JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openQuickPasteModal() {
+      document.getElementById("quickPasteModal").classList.add("open");
+    }
+
+    function applyQuickPaste() {
+      const raw = document.getElementById("quickPasteArea").value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const parts = line.split(/[\t;]+/).map(s => s.trim());
+        const cols = parts.length >= 2 ? parts : line.split(",").map(s => s.trim());
+        if (cols.length >= 2) {
+          const cleanNum = s => parseFloat((s || "0").replace(/[€%\s]/g, "").replace(/\.(?=\d{3})/g, "").replace(",", ".")) || 0;
+          const val = cleanNum(cols[1]);
+          parsed.push({
+            id: uid(),
+            name: cols[0] || "ASSET",
+            type: "etf_26",
+            value: val,
+            pmc: cols[2] ? cleanNum(cols[2]) : val,
+            target: cols[3] ? cleanNum(cols[3]) : 0,
+            price: cols[4] ? Math.max(0.01, cleanNum(cols[4])) : 100,
+            fractional: false
+          });
+        }
+      }
+      if (parsed.length) {
+        const pf = getActivePortfolio();
+        pf.assets = parsed;
+        saveState();
+        renderPortfolioTable();
+        recalculateAll();
+        closeModal("quickPasteModal");
+      } else {
+        alert("Nessuna riga valida trovata. Usa il formato: Ticker; Valore; PMC; Target%; PrezzoQuota");
+      }
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    /* =========================================================================
+       TABS
+       ========================================================================= */
+
+
+
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+
+
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      if (tabId === "tab3") {
+        // Ensure canvas renders crisply when tab becomes visible
+        recalculateAll();
+      }
+    }
+
+    function labelTables() {
+      document.querySelectorAll(".table-wrap table").forEach(tbl => {
+        const heads = [...tbl.querySelectorAll("thead th")].map(th => th.textContent.trim());
+        tbl.querySelectorAll("tbody tr").forEach(tr => {
+          [...tr.children].forEach((td, i) => { if (heads[i] && !td.hasAttribute("colspan")) td.setAttribute("data-label", heads[i]); });
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Close modals on backdrop click
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
