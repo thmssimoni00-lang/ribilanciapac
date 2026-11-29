@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RibilanciaPAC — Simulatore gratuito: ribilancia il portafoglio con i nuovi versamenti</title>
-  <meta name="description" content="Simulatore educativo e gratuito: ripartisci i nuovi versamenti del PAC per avvicinarti ai pesi obiettivo senza vendere. Nessuna plusvalenza realizzata ora: l'imposta è rinviata, non annullata. Dati solo nel tuo browser, nessun tracker." />
+  <meta name="description" content="Simulatore educativo e gratuito: ripartisci i nuovi versamenti del PAC per avvicinarti ai pesi obiettivo senza vendere. Nessuna plusvalenza realizzata ora: l'imposta è rinviata, non annullata. Dati del portafoglio solo nel tuo browser, nessun cookie." />
   <style>
     :root {
       --navy-950: #090f1d;
@@ -682,7 +682,7 @@
         </div>
         <div class="trust-pills">
           <span>🔒 Dati solo nel tuo browser</span>
-          <span>🚫 Nessun tracker, cookie o account</span>
+          <span>🚫 Nessun cookie né account</span>
           <span>🎓 Gratuito ed educativo</span>
         </div>
       </div>
@@ -695,7 +695,7 @@
           <li>Il simulatore ripartisce il versamento sugli strumenti sottopesati, senza vendite.</li>
         </ol>
         <div class="box"><strong>Fisco:</strong> non vendere evita di <em>realizzare</em> plusvalenze oggi; le imposte sulle plusvalenze latenti restano dovute alla vendita futura. Aliquote e regole sono semplificate: verifica sempre con il tuo intermediario o un commercialista.</div>
-        <div class="box"><strong>Privacy:</strong> i dati restano nel tuo browser (localStorage). Nessun tracker, nessun cookie, nessun invio di dati a server. Puoi cancellarli svuotando i dati del sito.</div>
+        <div class="box"><strong>Privacy:</strong> i dati del portafoglio (importi, nomi, pesi) restano nel tuo browser (localStorage) e non vengono mai inviati. Nessun cookie. Per capire quante persone usano lo strumento contiamo in modo anonimo e aggregato le visite e alcune azioni (calcolo, export CSV, stampa, proiezione 12 mesi) con <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a>, che non usa cookie e non salva l'indirizzo IP. Puoi cancellare i tuoi dati svuotando i dati del sito.</div>
       </div>
     </section>
 
@@ -1090,7 +1090,7 @@
         </div>
         <div class="faq-item">
           <h4>I miei dati vengono inviati da qualche parte?</h4>
-          <p>No. I dati restano nel tuo browser (<code>localStorage</code>): nessun server, nessun tracker, nessun cookie. Puoi esportare un backup JSON o cancellare i dati del sito in qualsiasi momento.</p>
+          <p>I dati che inserisci no: restano nel tuo browser (<code>localStorage</code>) e non c'è nessun server che li riceve. Nessun cookie. L'unica cosa inviata è un conteggio anonimo delle visite e di alcune azioni (es. "calcolo eseguito", "export CSV", "stampa", "proiezione 12 mesi vista") tramite <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a>: senza importi, nomi o altri dati dei calcoli. GoatCounter riceve le informazioni tecniche di una normale richiesta web (pagina, sito di provenienza, browser, larghezza dello schermo, paese ricavato dall'IP), conserva solo statistiche aggregate e non salva l'indirizzo IP. Puoi esportare un backup JSON o cancellare i dati del sito in qualsiasi momento.</p>
         </div>
         <div class="faq-item">
           <h4>Le regole fiscali sono complete?</h4>
@@ -1103,7 +1103,7 @@
 
   <footer>
     <strong>RibilanciaPAC</strong> — Strumento educativo e gratuito di simulazione matematica. <strong>Non è consulenza finanziaria né fiscale</strong> e non fornisce raccomandazioni personalizzate su strumenti finanziari: verifica con un professionista abilitato o con il tuo intermediario prima di qualsiasi operazione.<br />
-    <strong>Privacy:</strong> i dati inseriti restano nel tuo browser (localStorage); nessun tracker, nessun cookie, nessun invio di dati.
+    <strong>Privacy:</strong> i dati inseriti restano nel tuo browser (localStorage) e non vengono inviati; nessun cookie. Visite e alcune azioni sono contate in forma anonima e aggregata con <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> (privacy policy), senza dati personali né dei calcoli.
   </footer>
 
   <!-- QUICK PASTE EXCEL/CSV MODAL -->
@@ -2208,6 +2208,62 @@
     });
 
     initApp();
+  </script>
+
+  <!-- CONTATORE VISITE ANONIMO (GoatCounter, senza cookie).
+       Sostituisci il segnaposto nella riga GOATCOUNTER_ENDPOINT qui sotto con il codice scelto su goatcounter.com.
+       Finché resta il segnaposto lo script NON viene caricato e non parte nessuna richiesta.
+       Vengono inviati solo: visita alla pagina ed eventi con nome fisso. Mai importi, nomi o altri dati inseriti. -->
+  <script>
+    (function () {
+      var GOATCOUNTER_ENDPOINT = "https://ribilanciapac.goatcounter.com/count";
+      if (GOATCOUNTER_ENDPOINT.indexOf("TUO-" + "CODICE") !== -1) return; // segnaposto non sostituito: niente contatore
+      window.goatcounter = window.goatcounter || {};
+      window.goatcounter.no_events = true; // nessun tracciamento automatico dei click
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      s.setAttribute("data-goatcounter", GOATCOUNTER_ENDPOINT);
+      document.body.appendChild(s);
+    })();
+
+    // Eventi anonimi: nome e titolo FISSI, inviati al massimo una volta per caricamento della pagina.
+    (function () {
+      var sent = {};
+      function trackEvent(name, title) {
+        if (sent[name]) return;
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: name, title: title, referrer: "", event: true });
+            sent[name] = true;
+          }
+        } catch (e) { /* il contatore non deve mai bloccare l'app */ }
+      }
+      window.rpTrackEvent = trackEvent;
+
+      // 1) Calcolo eseguito: la prima volta che l'utente modifica un dato (non al semplice caricamento)
+      var mainEl = document.querySelector("main") || document.body;
+      ["input", "change"].forEach(function (ev) {
+        mainEl.addEventListener(ev, function () { trackEvent("calcolo-eseguito", "Calcolo eseguito"); }, true);
+      });
+      // 2) Export CSV
+      if (typeof window.exportCSV === "function") {
+        var _exportCSV = window.exportCSV;
+        window.exportCSV = function () { var r = _exportCSV.apply(this, arguments); trackEvent("export-csv", "Export CSV"); return r; };
+      }
+      // 3) Stampa (pulsante o Ctrl+P)
+      window.addEventListener("beforeprint", function () { trackEvent("stampa", "Stampa / Report PDF"); });
+      // 4) Proiezione PAC 12 mesi visualizzata
+      var proj = document.getElementById("proj12Tbody");
+      if (proj && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { trackEvent("pac-12-mesi", "Proiezione PAC 12 mesi vista"); if (sent["pac-12-mesi"]) io.disconnect(); }
+          });
+        });
+        io.observe(proj.closest("table") || proj);
+      }
+    })();
   </script>
 </body>
 </html>
